@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0d0c1a" />
+    <title>1946 // Aerial Cruise Liner — aertas.com</title>
+    <meta
+      name="description"
+      content="George Shepherd's 1946 retro-futuristic flying boat rebuilt from scratch by AI agents in Blender 4.5 and brought to life as an interactive Three.js autopilot flight experiment."
+    />
+    <link rel="canonical" href="https://aertas.com/experiments/1946/" />
+    <link rel="icon" href="/emblem/icons/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://aertas.com/experiments/1946/" />
+    <meta property="og:title" content="1946 // Aerial Cruise Liner — Interactive Flying Boat Experiment" />
+    <meta
+      property="og:description"
+      content="A 1946 retro-futuristic flying boat rebuilt with AI agents in Blender 4.5 and flown over a tropical cove with Three.js autopilot."
+    />
+    <meta property="og:image" content="https://aertas.com/experiments/1946/og-1946.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@aertascom" />
+    <meta name="twitter:creator" content="@aertascom" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <canvas id="scene-canvas"></canvas>
+
+    <div id="hud" class="hud">
+      <header class="hud-top">
+        <a class="brand-badge" href="https://aertas.com/" target="_blank" rel="noopener" title="aertas.com">
+          <svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 704 128" role="img" aria-label="AERTAS">
+            <g transform="translate(-16 -16) scale(1.25)" fill-rule="evenodd">
+              <path fill="#b1abe1" d="M33.846875 80.55625L64 20.25L82.04875 56.3475C78.155 59.215625 73.7575 62.175625 69.156875 65.0975L64 54.145L54.984375 73.291875C48.650625 76.52375 42.853125 78.83375 38.09875 79.916875C36.554375 80.268125 35.13 80.48875 33.846875 80.55625Z"/>
+              <path fill="#b1abe1" d="M89.285625 70.82125L107.75 107.75H89.240625L76.148125 79.945625C80.9375 77.050625 85.353125 73.964375 89.285625 70.82125Z"/>
+              <path fill="#b1abe1" d="M45.65125 93.113125L38.759375 107.75H20.25L27.12875 93.991875C29.1675 94.570625 31.558125 94.844375 34.254375 94.785625C37.601875 94.71375 41.453125 94.15 45.65125 93.113125Z"/>
+              <path fill="#5b5ce6" d="M94.151875 63.79C88.098125 69.533125 80.175 75.344375 71.10125 80.408125C47.8575 93.376875 25.805 96.555 21.885625 87.49875C18.765625 80.289375 28.073125 67.48625 43.72625 56.02125L42.941875 57.59C29.625 67.341875 22.86 76.529375 27.243125 80.866875C32.48 86.048125 49.595 79.85625 68.34 68.135625C75.30625 63.780625 81.909375 59.29125 87.189375 55.1025V55.108125C87.189375 59.353125 90.170625 62.9075 94.151875 63.789375Z"/>
+              <path fill="#5b5ce6" d="M96.540625 46.22875C99.041875 43.00625 99.77375 40.32875 97.969375 38.543125C95.004375 35.609375 86.485 36.510625 76.249375 39.971875L75.7875 39.048125C91.079375 33.801875 103.29375 33.9825 106.114375 40.500625C107.374375 43.411875 106.608125 47.235625 104.214375 51.515C102.891875 48.5275 99.971875 46.40375 96.540625 46.22875Z"/>
+              <path fill="#f5c400" d="M102.44 55.1227437C102.44 58.6426581 99.5865456 61.4961125 96.0666313 61.4961125C92.5467169 61.4961125 89.6932625 58.6426581 89.6932625 55.1227437C89.6932625 51.6028294 92.5467169 48.749375 96.0666313 48.749375C99.5865456 48.749375 102.44 51.6028294 102.44 55.1227437Z"/>
+            </g>
+            <g transform="translate(158 22) scale(1.3125)" fill-rule="evenodd">
+              <path fill="#f6f5ff" d="M0 64L28 0H42L70 64H54L48.75 51H21.25L16 64ZM26 39H44L35 17Z"/>
+              <path fill="#f6f5ff" d="M81 0H134V13H96V25H129V38H96V51H134V64H81Z"/>
+              <path fill="#f6f5ff" d="M149 64V0H194L207 13V33L196 44L211 64H193L179 45H164V64ZM164 13V32H188L192 28V17L188 13Z"/>
+              <path fill="#f6f5ff" d="M219 0H279V14H257V64H241V14H219Z"/>
+              <path fill="#f6f5ff" d="M278 64L306 0H320L348 64H332L326.75 51H299.25L294 64ZM304 39H322L313 17Z"/>
+              <path fill="#f6f5ff" d="M359 11L370 0H415V13H377L374 16V22L377 25H405L416 36V53L405 64H359V51H398L401 48V41L398 38H370L359 27Z"/>
+            </g>
+          </svg>
+          <span class="brand-sep"></span>
+          <span class="mono brand-exp">EXP · 1946</span>
+        </a>
+        <div class="title-block">
+          <h1>AERIAL CRUISE LINER</h1>
+          <p class="mono" id="status-line">DOCKED · 1946 TROPICAL COVE</p>
+        </div>
+      </header>
+
+      <aside class="telemetry mono" id="telemetry">
+        <div><span>ALT</span><strong id="tel-alt">0.0 m</strong></div>
+        <div><span>SPD</span><strong id="tel-spd">0 kt</strong></div>
+        <div><span>RPM</span><strong id="tel-rpm">0</strong></div>
+        <div><span>STATE</span><strong id="tel-state">DOCKED</strong></div>
+      </aside>
+
+      <!-- Separate Director Tour pill (visually distinct from pilot controls) -->
+      <div class="director-dock">
+        <button id="btn-tour" class="tour-pill mono">
+          <span class="rec-dot"></span>
+          <span id="tour-label">AUTO SHOWCASE</span>
+        </button>
+      </div>
+
+      <!-- Dynamic state-driven Pilot Bar -->
+      <div id="steer-hint" class="steer-hint mono hidden">
+        ← A &nbsp;/&nbsp; D → &nbsp; STEER AIRCRAFT
+      </div>
+
+      <footer class="hud-controls" id="pilot-bar">
+        <button id="btn-takeoff" class="btn primary">AUTO TAKEOFF</button>
+        <button id="btn-land" class="btn primary hidden">AUTO LAND</button>
+        <span id="auto-status" class="auto-badge mono hidden">AUTOPILOT ENGAGED</span>
+        <span class="divider"></span>
+        <button id="btn-cam" class="btn">CAM · AUTO</button>
+        <button id="btn-lighting" class="btn">DUSK</button>
+        <button id="btn-wireframe" class="btn">BLUEPRINT</button>
+      </footer>
+    </div>
+
+    <div id="loading" class="loading">
+      <svg class="loader-emblem" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2048 2048" aria-hidden="true">
+        <path fill="#b1abe1" d="M541.55 1288.9 1024 324l288.78 577.56c-62.3 45.89-132.66 93.25-206.27 140L1024 866.32l-144.25 306.35c-101.34 51.71-194.1 88.67-270.17 106-24.71 5.62-47.5 9.15-68.03 10.23m887.02-155.76L1724 1724h-296.15l-209.48-444.87c76.63-46.32 147.28-95.7 210.2-145.99m-698.15 356.67L620.15 1724H324l110.06-220.13c32.62 9.26 70.87 13.64 114.01 12.7 53.56-1.15 115.18-10.17 182.35-26.76"/>
+        <path fill="#5b5ce6" d="M1506.43 1020.64c-96.86 91.89-223.63 184.87-368.81 265.89-371.9 207.5-724.74 258.35-787.45 113.45-49.92-115.35 99-320.2 349.45-503.64l-12.55 25.1C474 1077.47 365.76 1224.47 435.89 1293.87c83.79 82.9 357.63-16.17 657.55-203.7 111.46-69.68 217.11-141.51 301.59-208.53v.09c0 67.92 47.7 124.79 111.4 138.9m38.22-280.97c40.02-51.56 51.73-94.4 22.86-122.97-47.44-46.94-183.75-32.52-347.52 22.86l-7.39-14.78c244.67-83.94 440.1-81.05 485.23 23.24 20.16 46.58 7.9 107.76-30.4 176.23-21.16-47.8-67.88-81.78-122.78-84.58"/>
+        <circle cx="208.11" cy="208.11" r="208.11" fill="#f5c400" transform="matrix(-.49 0 0 .49 1639.04 779.99)"/>
+      </svg>
+      <div class="mono">LOADING 1946 FLYING BOAT (1.4 MB)...</div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
